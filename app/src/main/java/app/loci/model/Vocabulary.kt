@@ -12,6 +12,17 @@ enum class Lang(val code: String) {
 
         /** Native languages allowed for a given target: every language except the target itself. */
         fun nativesFor(target: Lang): List<Lang> = entries.filter { it != target }
+
+        /**
+         * First-launch (target, native) pair from the system language code: Chinese and French
+         * speakers get their own language, everyone else learns French in English.
+         */
+        fun defaultsForSystem(systemLanguage: String): Pair<Lang, Lang> =
+            when (systemLanguage.lowercase()) {
+                ZH.code -> FR to ZH
+                FR.code -> EN to FR
+                else -> FR to EN
+            }
     }
 }
 

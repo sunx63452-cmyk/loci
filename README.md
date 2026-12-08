@@ -24,7 +24,9 @@ word three spatial cues:
 ## Features
 
 - Three decks for everyday life in France: café and bakery, the apartment, the city (Lyon).
-- Learn French or English, explained in Chinese, English or French.
+- Learn French or English, explained in Chinese, English or French. The first launch follows
+  the system language (Chinese or French speakers get their own language, everyone else
+  learns French in English); change it any time on the panel.
 - **Learn mode**: cards show the emoji, the word with its article, the translation and a
   short memory hook. Walk with Next / Previous or tap a card. "Listen" reads the word aloud
   with the system text-to-speech voice, when one is installed.
@@ -40,6 +42,30 @@ word three spatial cues:
 | Learn | Recall | Spiral |
 | --- | --- | --- |
 | ![Learn mode](docs/images/learn.png) | ![Recall mode](docs/images/recall.png) | ![Spiral layout](docs/images/spiral.png) |
+
+The same palace with Chinese explanations: [docs/images/hero-zh.png](docs/images/hero-zh.png).
+
+## Try it (judges)
+
+No headset needed: Loci runs in the official PICO emulator.
+
+1. Download `loci-v1.0.0.apk` from the [latest release](../../releases/latest).
+2. Start the PICO emulator, then install and launch the app:
+
+   ```powershell
+   pico-cli emulator start
+   pico-cli app install loci-v1.0.0.apk --replace
+   pico-cli app launch app.loci
+   ```
+
+3. The control panel sits in front of you, a little below eye level; the nine stations stand
+   on an arc behind it, each with a word card.
+4. **Learn**: tap a card, or use *Next* / *Previous*. *Listen* reads the word aloud when a
+   text-to-speech voice is installed.
+5. **Recall**: press *Recall*. At each station use *Hint*, *Reveal*, then *Got it* or
+   *Again*. The score appears at the end.
+6. **Palace layout**: try *Ring* and *Spiral*, then *Turn left* / *Turn right* /
+   *Nearer* / *Farther*.
 
 ## Build and run
 
@@ -69,7 +95,7 @@ The unit tests cover the vocabulary data, the Leitner arithmetic, the palace geo
 
 This project was built with AI tools, as the hackathon asks:
 
-- **Claude Code** (Anthropic, Claude Opus model) wrote the design document, all Kotlin
+- **Claude Code** (Anthropic, model Claude Opus 5.5) wrote the design document, all Kotlin
   code and tests, and ran the build.
 - **pico-cli and the PICO agentic tools plugin** let the agent start the emulator, install
   and launch the app, take spatial screenshots from chosen camera angles, and test the UI by
@@ -77,7 +103,8 @@ This project was built with AI tools, as the hackathon asks:
 - The **PICO Spatial SDK knowledge vault** (installed by pico-cli) was the agent's API
   reference.
 
-The author chose the idea, directed the work and reviewed the results.
+The author chose the idea, directed the work and reviewed the results. Prompt logs are
+available on request.
 
 ## License
 

@@ -63,6 +63,19 @@ class VocabularyTest {
     }
 
     @Test
+    fun firstLaunchLanguagesFollowTheSystem() {
+        assertEquals(Lang.FR to Lang.ZH, Lang.defaultsForSystem("zh"))
+        assertEquals(Lang.EN to Lang.FR, Lang.defaultsForSystem("fr"))
+        assertEquals(Lang.FR to Lang.EN, Lang.defaultsForSystem("en"))
+        assertEquals(Lang.FR to Lang.EN, Lang.defaultsForSystem("de"))
+        for (code in listOf("zh", "fr", "en", "")) {
+            val (target, native) = Lang.defaultsForSystem(code)
+            assertTrue(target in Lang.targets)
+            assertTrue(native in Lang.nativesFor(target))
+        }
+    }
+
+    @Test
     fun unknownDeckIdFallsBackToFirstDeck() {
         assertEquals(Decks.cafe, Decks.byId("nope"))
         assertEquals(Decks.city, Decks.byId("city"))

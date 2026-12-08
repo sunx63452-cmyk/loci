@@ -7,6 +7,7 @@ import app.loci.model.Lang
 import app.loci.model.LayoutKind
 import app.loci.model.Leitner
 import app.loci.model.PalaceSettings
+import java.util.Locale
 
 /** The learner's choices, restored on the next launch. */
 data class Prefs(
@@ -41,8 +42,9 @@ class ProgressStore(context: Context) {
 
     fun loadPrefs(): Prefs {
         val defaults = Prefs()
-        val target = langOr(sp.getString(KEY_TARGET, null), defaults.target)
-        val native = langOr(sp.getString(KEY_NATIVE, null), defaults.native)
+        val (systemTarget, systemNative) = Lang.defaultsForSystem(Locale.getDefault().language)
+        val target = langOr(sp.getString(KEY_TARGET, null), systemTarget)
+        val native = langOr(sp.getString(KEY_NATIVE, null), systemNative)
         val kind =
             LayoutKind.entries.firstOrNull { it.name == sp.getString(KEY_LAYOUT, null) }
                 ?: defaults.palace.kind
